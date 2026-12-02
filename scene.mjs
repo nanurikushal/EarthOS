@@ -1,7 +1,7 @@
 import {readWind,windParticles} from './wind.mjs?v=strr';
-import {atlasSurfaces,orbitalSurface} from './orbital-layer.mjs?v=strr';
+import {atlasSurfaces,orbitalSurface} from './orbital-layer.mjs?v=globe-hd';
 import {$,clamp,wrapLon,icon,node,coordinates,rainRate,json,places,formatIST} from './model.mjs?v=strr';
-import {globeHit,globePoint,sphereRenderer,rotatePreviews} from './sphere.mjs?v=strr';
+import {globeHit,globePoint,sphereRenderer,rotatePreviews} from './sphere.mjs?v=globe-hd';
 import {drawWeather} from './weather-art.mjs';
 
 export function createScene(onSelect){
@@ -55,7 +55,7 @@ export function createScene(onSelect){
     const preview=node('i',undefined,'atlas-preview');
     preview.setAttribute('aria-hidden','true');
     const canvas=node('canvas');
-    canvas.width=canvas.height=192;
+    canvas.width=canvas.height=288;
     preview.append(canvas);
     previews.set(key,canvas);
     button.append(preview,node('strong',title),node('small',description));
