@@ -120,8 +120,8 @@ export function rotatePreviews(previews,surfaces,toggle,viewer){
   function image(path){
     if(!images.has(path))images.set(path,readImage(path).then(source=>{
       const small=document.createElement('canvas');
-      small.width=512;small.height=256;
-      small.getContext('2d').drawImage(source,0,0,512,256);
+      small.width=Math.min(1280,source.width);small.height=small.width/2;
+      small.getContext('2d').drawImage(source,0,0,small.width,small.height);
       return small;
     }));
     return images.get(path);
@@ -132,6 +132,7 @@ export function rotatePreviews(previews,surfaces,toggle,viewer){
     if(time-last>=75){
       last=time;
       const rendered=new Set();
+      const size=Math.min(288,Math.max(160,...Array.from(visible,canvas=>Math.ceil(canvas.clientWidth*Math.min(2,devicePixelRatio||1)))));
       for(const [key,canvas] of previews){
         if(!visible.has(canvas))continue;
         const texture=surfaces[key]?.[0]||'media/surface.webp';
@@ -148,12 +149,13 @@ export function rotatePreviews(previews,surfaces,toggle,viewer){
         const renderer=renderers.get(style);
         if(!renderer)continue;
         if(!rendered.has(style)){
-          renderer.paint({lat:18,lon:((time*.011+198)%360)-180},96,style.endsWith(':clear')?0:.85,0,true);
+          renderer.paint({lat:18,lon:((time*.011+198)%360)-180},size,style.endsWith(':clear')?0:.85,0,false);
           rendered.add(style);
         }
         const context=canvas.getContext('2d');
-        context.clearRect(0,0,96,96);
-        context.drawImage(renderer.buffer,0,0,96,96);
+        if(canvas.width!==size)canvas.width=canvas.height=size;
+        context.clearRect(0,0,size,size);
+        context.drawImage(renderer.buffer,0,0,size,size);
         canvas.classList.add('is-rotating');
       }
     }
